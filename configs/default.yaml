@@ -1,0 +1,41 @@
+project:
+  seed: 42
+  device: "cpu"
+  output_dir: "runs/exp1"
+
+data:
+  root: "data"
+  id_dir: "id"
+  ood_dir: "ood"
+  domains: ["day", "night", "snow_ice", "fog_precip", "water_background", "urban_background"]
+
+model:
+  backbone: "resnet18"
+  pretrained: true
+  num_classes: 2
+  image_size: 224
+
+train:
+  epochs: 3
+  batch_size: 16
+  lr: 1e-3
+  weight_decay: 1e-4
+  num_workers: 2
+
+cps:
+  alpha: 0.1
+  score: "1_minus_prob"
+
+ood:
+  scorers: ["msp", "entropy", "energy", "mahalanobis"]
+
+policy:
+  alarm_threat_threshold: 0.80
+  observe_threat_threshold: 0.55
+  mahalanobis_high: 12.0
+  mahalanobis_medium: 8.0
+
+drift:
+  window_size: 200
+  update_every: 50
+  target_unknown_rate: 0.08
